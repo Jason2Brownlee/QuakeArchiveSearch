@@ -11,6 +11,11 @@
             font-weight: bold;
         }
 
+        /* A successful live URL check highlights only the Raw URL cell. */
+        td.url-alive {
+            background-color: #e0f3e0;
+        }
+
         /* Table styling */
         table {
             width: 100%;
@@ -117,11 +122,66 @@
             });
         }
 
+        // Check live HTTP(S) URLs after rendering, with at most five requests
+        // in flight. Duplicate URLs share a single check.
+        async function checkLiveUrls() {
+            const groups = new Map();
+            for (const link of document.querySelectorAll('.file-url[data-check-token]')) {
+                const token = link.dataset.checkToken;
+                const cell = link.closest('td');
+                if (cell.title === 'URL responded successfully' || cell.title === 'Availability not confirmed') continue;
+                cell.title = 'Checking availability...';
+                if (!groups.has(token)) groups.set(token, []);
+                groups.get(token).push(cell);
+            }
+            const queue = Array.from(groups);
+            let next = 0;
+            const controller = new AbortController();
+            window.addEventListener('pagehide', () => controller.abort(), {once: true});
+
+            async function worker() {
+                while (!controller.signal.aborted && next < queue.length) {
+                    const [token, cells] = queue[next++];
+                    let alive = false;
+                    try {
+                        for (let attempt = 0; attempt < 3; attempt++) {
+                            const response = await fetch({{ url_for('check_url')|tojson }}, {
+                                method: 'POST',
+                                headers: {'Content-Type': 'application/json'},
+                                body: JSON.stringify({token}),
+                                signal: controller.signal
+                            });
+                            if (response.status === 503 && attempt < 2) {
+                                await new Promise(resolve => setTimeout(resolve, 1000));
+                                if (controller.signal.aborted) return;
+                                continue;
+                            }
+                            if (response.ok) alive = (await response.json()).alive === true;
+                            break;
+                        }
+                    } catch (error) {
+                        // A failed check must not interrupt the remaining queue.
+                    }
+                    if (controller.signal.aborted) return;
+                    for (const cell of cells) {
+                        cell.classList.toggle('url-alive', alive);
+                        cell.title = alive ? 'URL responded successfully' : 'Availability not confirmed';
+                    }
+                }
+            }
+            await Promise.all(Array.from({length: Math.min(5, queue.length)}, worker));
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
             // Save current search query if present
             const currentQuery = document.getElementById('search_query').value.trim();
             if (currentQuery) addRecentSearch(currentQuery);
             renderRecentSearches();
+            checkLiveUrls();
+        });
+        // Resume unfinished checks if the browser restores a previous results page.
+        window.addEventListener('pageshow', event => {
+            if (event.persisted) checkLiveUrls();
         });
     </script>
 </head>
@@ -141,6 +201,7 @@
         <h2>Search Results:</h2>
         <p>Showing <strong>{{ result_count }}</strong> result{{ 's' if result_count != 1 else '' }} for <strong>{{ search_query }}</strong>{% if search_time is defined %} ({{ search_time }}s){% endif %}{% if result_count >= 1000 %} — limited to 1,000 results{% endif %}</p>
         <button onclick="copyAllUrls()">Copy All URLs</button>
+        <small>Green URLs have responded successfully; other URLs may be unchecked or unavailable.</small>
 
         <table>
             <thead>
@@ -167,7 +228,7 @@
                         </td>
                         <td>
                             {% if row['file_url'].lower().startswith('http') or row['file_url'].lower().startswith('ftp') %}
-                                <a href="{{ row['file_url'] }}" class="file-url" target="_blank">
+                                <a href="{{ row['file_url'] }}" class="file-url" target="_blank"{% if row['file_url'].lower().startswith(('http://', 'https://')) %} data-check-token="{{ url_check_token(row['file_url']) }}"{% endif %}>
                                     {{ row['file_url']|replace(search_query, "<span class='highlight'>" + search_query + "</span>")|safe }}
                                 </a>
                                 <a href="#" onclick="copyUrl('{{ row['file_url'] }}'); return false;" style="font-size: 0.8em; margin-left: 5px;">(copy)</a>

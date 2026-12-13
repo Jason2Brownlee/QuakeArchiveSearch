@@ -62,12 +62,46 @@ BASE_URLS = [
     # "https://graphics.stanford.edu/~kekoa/stoogebot/",
     # "https://quake2.radiac.net/",
     # "https://mrelusive.com/oldprojects/",
-# TODO
-    # "http://www.quake2.com/",
 
-    # generic retro
-    "http://cd.textfiles.com/",
+    # found
+    # "https://archive.thedatadungeon.com/quake_iii_arena_1999/",
+    # "https://www.raptor007.com/action-quake2/",
+    # "https://www.kernel.org/pub/linux/kernel/testing/old/quake/",
+    # "https://tastyspleen.net/~quake2/",
+    # "https://nekofiles.irixnet.org/Games/Quake/quake/download/",
+    # "https://www.artifexquake.com/files/",
+    # "https://ftp.idtech.space/fileplanet/action/quake/",
+    # "https://ftp.idtech.space/fileplanet/action/quake2/",
+    # "https://ftp.idtech.space/fileplanet/action/quake3/",
+    # "https://ftp.idtech.space/fileplanet/planetquake/",
+    # "https://q2esvida.cl/archivos/quake2/",
+    # "https://quakeworld.fi/nquake/",
+    # "https://www.mirrorservice.org/sites/quakeunity.com/",
+    # "https://bigfoot.morphos-team.net/",
+    # "https://ftp.braindrainlan.nu/Games/",
+    # "https://ftp.idtech.space/",
+    # "http://www.joz3d.net/files/games/Quake/",
+    # "https://arenacamper.ddns.net/repo/",
+
+
+    # dup
+    ##"https://mirrors.lug.mtu.edu/idgames/",
+    ##"https://ftp.zx.net.nz/pub/archive/ftp.gamers.org/pub/",
+
+    # generic retro, got 2M links, that's enough
+    ##"http://cd.textfiles.com/",
+
+    # oh dear...
+    # "https://www.quaddicted.com/files/",
+    #"https://www.quakeworld.nu/",
+    ###"https://www.celephais.net/board/",
+    ###"https://quakeone.com/",
 ]
+
+# REMEMBER, we have to import these things later (process_import_file_lists_db.py)...
+
+
+
 
 SKIP_PATTERNS = [        # URLs containing any of these are ignored entirely
     # generally
@@ -96,6 +130,17 @@ SKIP_PATTERNS = [        # URLs containing any of these are ignored entirely
     "/.year",
     "/.files",
     "/.month",
+    # quaddicted
+    "/files/by-sha256/",
+    "/files/quaddicted-images/",
+    # ftp.idtech.space
+    "/archives/plans/",
+    "/archives/doom/articles/",
+    "/archives/quake/articles/",
+    "/archives/idNews/",
+    "/archives/cactus/falcon3",
+    "/archives/cactus/falcon3/maillist/",
+    "/archives/doom/periodic/",
 ]
 
 OUTPUT_DIR = "../data/crawl_downloads"  # cached pages go in OUTPUT_DIR/<domain>/<hash>

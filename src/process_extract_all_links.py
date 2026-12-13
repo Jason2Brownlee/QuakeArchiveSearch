@@ -4,7 +4,7 @@ import requests
 from bs4 import BeautifulSoup
 import re
 
-TARGET_URL = "https://tastyspleen.net/userpages.html"
+TARGET_URL = "http://cluster.fys.ku.dk/quake/links.html"
 
 
 import requests

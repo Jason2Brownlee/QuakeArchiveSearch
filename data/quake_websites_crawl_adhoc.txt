@@ -2838,6 +2838,33 @@
 # zipworld.com.au/quake
 # ipa.net/~tjtaylor
 
-angelfire.com/jazz/loko
-moddb.com/mods/loko-bot-and-megamod
-loko13.proboards26.com
+# angelfire.com/jazz/loko
+# moddb.com/mods/loko-bot-and-megamod
+# loko13.proboards26.com
+
+# cluster.fys.ku.dk/quake
+
+# 206.40.48.68/quake
+# clan.dk
+# daimi.aau.dk/~gammelby
+# danbbs.dk/~clan_ra
+# diw.com/quake
+# home1.inet.tele.dk/santas
+# home2.inet.tele.dk/zignut/pagans
+# home3.inet.tele.dk/insane
+# home3.inet.tele.dk/ronnie/DClan
+# home3.inet.tele.dk/rune
+# home3.inet.tele.dk/thomas-j
+# home5.inet.tele.dk/sabotage
+# image.dk/~briankl
+# netguide.dk/~arp
+# nuc.net/rangers
+# toptown.com/centralpark/bigbrain
+# www10.torget.se/darkness
+# yr.dk/people/at
+#
+# clanworld.dk
+# hem2.passagen.se/quake99
+
+# quake.gci.net
+besmella-quake.com

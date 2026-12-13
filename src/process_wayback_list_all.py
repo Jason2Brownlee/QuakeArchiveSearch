@@ -8,7 +8,7 @@ from urllib.parse import urlparse, urlunparse, unquote, quote
 import time
 
 SLEEP_TIME = 10
-REQUEST_TIMEOUT = 30  # how long to wait for a response
+REQUEST_TIMEOUT = 60  # how long to wait for a response
 
 def standardize_url(url):
     """

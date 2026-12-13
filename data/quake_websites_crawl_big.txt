@@ -1,22 +1,32 @@
 # big websites that are slow to process
 
-# comment out as we go for faster restarts
-# STATUS: 2000...
+# comment out as we go, for faster restarts
+# STATUS: year 2000...
 
 
-telefragged.com
-stomped.com
-planetquake.com
-frag.com
-inside3d.com
-bluesnews.com
+# telefragged.com
+# stomped.com
+# planetquake.com
+# frag.com
+# inside3d.com
+# bluesnews.com
+# shugashack.com
 
-botboard.telefragged.com
-besmella-quake.com
-fragzone.se
-captured.com
-quakefiles.com
-meccaworld.com
-shugashack.com
+# botboard.telefragged.com
+# besmella-quake.com
+# fragzone.se
+# captured.com
+# quake.crimea.ua
+# linuxquake.com
+# quake2.com
+# quake2.stomped.com
+# quake2.co.uk
+##q3arena.com
+## quake3world.com
+clanworld.org
 
+# 50k or more
 fileplanet.com
+quakefiles.com
+
+actionxtreme.com
