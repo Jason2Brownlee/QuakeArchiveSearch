@@ -23,7 +23,7 @@
 # quake2.co.uk
 ##q3arena.com
 ## quake3world.com
-clanworld.org
+# clanworld.org
 
 # 50k or more
 fileplanet.com

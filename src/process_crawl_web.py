@@ -85,8 +85,8 @@ BASE_URLS = [
 
 
     # dup
-    ##"https://mirrors.lug.mtu.edu/idgames/",
-    ##"https://ftp.zx.net.nz/pub/archive/ftp.gamers.org/pub/",
+    # "https://mirrors.lug.mtu.edu/idgames/",
+    # "https://ftp.zx.net.nz/pub/archive/ftp.gamers.org/pub/",
 
     # generic retro, got 2M links, that's enough
     ##"http://cd.textfiles.com/",
@@ -94,8 +94,8 @@ BASE_URLS = [
     # oh dear...
     # "https://www.quaddicted.com/files/",
     #"https://www.quakeworld.nu/",
-    ###"https://www.celephais.net/board/",
-    ###"https://quakeone.com/",
+    # "https://www.celephais.net/board/",
+    "https://quakeone.com/",
 ]
 
 # REMEMBER, we have to import these things later (process_import_file_lists_db.py)...
@@ -269,7 +269,11 @@ def crawl(base):
         for href in parser.links:
             if href.startswith(("mailto:", "javascript:", "#")):
                 continue
-            full = normalize(urljoin(final_url, href))
+            try:
+                full = normalize(urljoin(final_url, href))
+            except ValueError as e:
+                print(f"  skipped invalid URL {href!r}: {e}")
+                continue
 
             if not LIST_OUT_OF_SCOPE and not in_scope(full, base):
                 continue

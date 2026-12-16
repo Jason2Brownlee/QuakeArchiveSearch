@@ -81,8 +81,12 @@ TXT_FILES = [
     # "/Users/jasonb/Development/Quake/QuakeArchiveSearch/data/crawl_targets/crawl_arenacamper_ddns_net_repo.txt",
 
 # ongoing
+   # "/Users/jasonb/Development/Quake/QuakeArchiveSearch/data/crawl_targets/crawl_mirrors_lug_mtu_edu_idgames.txt",
+   "/Users/jasonb/Development/Quake/QuakeArchiveSearch/data/crawl_targets/crawl_ftp_zx_net_nz_pub_archive_ftp_gamers_org_pub.txt",
     # "/Users/jasonb/Development/Quake/QuakeArchiveSearch/data/crawl_targets/crawl_www_quaddicted_com_files.txt",
+
     "/Users/jasonb/Development/Quake/QuakeArchiveSearch/data/crawl_targets/crawl_quakeone_com.txt",
+    # "/Users/jasonb/Development/Quake/QuakeArchiveSearch/data/crawl_targets/crawl_www_celephais_net_board.txt",
     "/Users/jasonb/Development/Quake/QuakeArchiveSearch/data/crawl_targets/crawl_www_quakeworld_nu.txt",
 
 ]
