@@ -7,6 +7,7 @@ import time
 import urllib.request
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qs, parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
 from urllib.parse import quote
 
@@ -43,6 +44,8 @@ BASE_URLS = [
 
     # ftp
     # "https://dukeworld.com/",
+    # "https://dukeworld.com/telefragged/",
+    # "https://dukeworld.com/planetquake/",
     # "https://ftpmirror.infania.net/pub/",
     # "https://www.gamers.org/",
 
@@ -94,8 +97,8 @@ BASE_URLS = [
     # oh dear...
     # "https://www.quaddicted.com/files/",
     #"https://www.quakeworld.nu/",
-    # "https://www.celephais.net/board/",
-    "https://quakeone.com/",
+    "https://www.celephais.net/board/",
+    # "https://quakeone.com/",
 ]
 
 # REMEMBER, we have to import these things later (process_import_file_lists_db.py)...
@@ -155,6 +158,12 @@ TIMEOUT_SECONDS = 30
 USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
 PAGE_EXTENSIONS = {"", ".html", ".htm", ".php", ".asp", ".aspx", ".jsp"}
+
+# query params that never change the content (sorting, sessions, tracking); everything else is kept
+IGNORE_PARAMS = {"c", "o", "sort", "order", "sessionid", "phpsessid", "sid", "PHPSESSID"}
+IGNORE_PARAM_PREFIXES = ("utm_",)
+MAX_VARIANTS_PER_PATH = 500   # crawl-trap guard: max distinct query strings crawled per path
+
 # --------------------------
 
 class LinkParser(HTMLParser):
@@ -178,8 +187,12 @@ class LinkParser(HTMLParser):
 
 def normalize(url):
     p = urlsplit(url)
-    d = parse_qs(p.query).get("dir")
-    query = urlencode({"dir": d[0]}, safe="/") if d else ""   # keep only ?dir=
+    pairs = [
+        (k, v) for k, v in parse_qsl(p.query, keep_blank_values=True)
+        if k.lower() not in {x.lower() for x in IGNORE_PARAMS}
+        and not k.lower().startswith(IGNORE_PARAM_PREFIXES)
+    ]
+    query = urlencode(sorted(pairs), safe="/")
     return urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path, query, ""))
 
 def skipped(url):
@@ -249,6 +262,7 @@ def crawl(base):
     queue = [base]
     seen = {base}
     found = set()
+    variants = {}   # path -> number of query variants queued
 
     while queue:
         page_url = queue.pop(0)
@@ -284,6 +298,11 @@ def crawl(base):
             # only crawl in-scope, non-skipped, page-looking links
             if full in seen or skipped(full) or not in_scope(full, base) or not looks_like_page(full):
                 continue
+            path_key = urlsplit(full).path
+            if urlsplit(full).query:
+                variants[path_key] = variants.get(path_key, 0) + 1
+                if variants[path_key] > MAX_VARIANTS_PER_PATH:
+                    continue
             seen.add(full)
             queue.append(full)
 

@@ -11,11 +11,11 @@ from db import get_db_connection
 
 
 # background task, generic across all indexes
-quake_websites_file = '../data/quake_websites_crawl_big.txt'
-year_cutoff = 2000
+# quake_websites_file = '../data/quake_websites_crawl_big.txt'
+# year_cutoff = 2000
 
-# quake_websites_file = '../data/quake_websites_crawl_adhoc.txt'
-# year_cutoff = 2004
+quake_websites_file = '../data/quake_websites_crawl_adhoc.txt'
+year_cutoff = 2020
 
 # add archive specific crawls here...
 # quake_websites_file = '../data/quake2_bots.txt'

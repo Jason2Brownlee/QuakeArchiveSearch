@@ -32,6 +32,27 @@
         th {
             background-color: #f2f2f2;
         }
+/* Fixed layout so column widths are honored and long values can't stretch the table */
+table {
+    table-layout: fixed;
+}
+th, td {
+    white-space: nowrap;
+}
+col.col-file   { width: 260px; }
+col.col-archive { width: 110px; }
+/* Raw URL column takes the remaining space */
+
+/* File cell: single line, clipped with an ellipsis, full name on hover (title attr) */
+td.file-cell {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Raw URL cell: single line, scrolls horizontally if the URL is long */
+td.url-cell {
+    overflow-x: auto;
+}
     </style>
 
     <style>
@@ -204,19 +225,18 @@
         <small>Green URLs have responded successfully; other URLs may be unchecked or unavailable.</small>
 
         <table>
+            <colgroup>
+                <col class="col-file">
+                <col class="col-archive">
+                <col>
+            </colgroup>
             <thead>
-                <tr>
-                    <th>File</th>
-                    <th>archive.org</th>
-                    <th>Raw URL</th>
-                </tr>
-            </thead>
             <tbody>
                 {% for row in results %}
                     {% set file_name = row['file_url'].rsplit('/', 1)[-1] %}
                     {% set parent_directory_url = row['file_url'].rsplit('/', 1)[0] %}
                     <tr>
-                        <td>{{ file_name }}</td>
+                        <td class="file-cell" title="{{ file_name }}">{{ file_name }}</td>
                         <td>
                             {% if row['file_url'].lower().startswith('http') or row['file_url'].lower().startswith('ftp') %}
                                 <a href="https://web.archive.org/web/*/{{ row['file_url'] }}" target="_blank">View</a>
@@ -226,7 +246,7 @@
                                 &nbsp;
                             {% endif %}
                         </td>
-                        <td>
+                        <td class="url-cell">
                             {% if row['file_url'].lower().startswith('http') or row['file_url'].lower().startswith('ftp') %}
                                 <a href="{{ row['file_url'] }}" class="file-url" target="_blank"{% if row['file_url'].lower().startswith(('http://', 'https://')) %} data-check-token="{{ url_check_token(row['file_url']) }}"{% endif %}>
                                     {{ row['file_url']|replace(search_query, "<span class='highlight'>" + search_query + "</span>")|safe }}

@@ -2867,4 +2867,37 @@
 # hem2.passagen.se/quake99
 
 # quake.gci.net
-besmella-quake.com
+# besmella-quake.com
+
+# frikbot
+# botepidemic.com/fwd
+# qld.condemned.com
+# rds.simplenet.com/frika
+# mdqnet.net/frikbot
+# inside3d.com/frikbot
+# botepidemic.com/frikbot
+# frikac.com
+frikqcc.quakesrc.org
+
+# quake.errorabove.com
+# planetquake.com/5thd
+# mdqnet.net
+# ozdominion.com/electro
+inside3d.com
+
+# expos
+204.50.28.112
+qexpo.com
+qexpo.condemned.com
+qexpo.quakedev.com
+qexpo.tastyspleen.net
+qexpo2001.quakedev.com
+qexpo2005.quakedev.com
+qexpo2006.quakedev.com
+qexpo2016.com
+
+
+
+
+
+
